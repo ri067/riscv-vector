@@ -1,1 +1,2 @@
 source ca-env/bin/activate
+https://sparse.tamu.edu/Goodwin/Goodwin_017
