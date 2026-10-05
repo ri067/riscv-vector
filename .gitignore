@@ -1,4 +1,6 @@
 spmv
 hello
 vtest
-*.bin
+*.binbuild/
+results/
+matrices/*.tar.gz
