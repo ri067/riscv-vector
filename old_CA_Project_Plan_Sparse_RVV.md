@@ -25,13 +25,13 @@
 ## Phase 1 — Scalar & Functional Baseline
 *Duration: a few days*
 
-- [ ] Implement scalar CSR SpMV in plain C:
+- [x] Implement scalar CSR SpMV in plain C:
       `y[i] = sum(val[j] * x[col[j]])` for `j` in `row_ptr[i] .. row_ptr[i+1]`
       — this is the correctness oracle for everything downstream
-- [ ] Write a matrix generator/loader:
+- [x] Write a matrix generator/loader:
   - Synthetic random-sparse matrices at controlled densities: 90%, 99%, 99.9% sparse
   - Loader for real SuiteSparse `.mtx` files — pick 2–3 matrices spanning different structures (one FEM/structured, one power-law/graph-like, optionally one random-uniform)
-- [ ] Validate scalar output against a trusted reference (e.g. a quick NumPy/SciPy sparse script) for every test matrix
+- [x] Validate scalar output against a trusted reference (e.g. a quick NumPy/SciPy sparse script) for every test matrix
 
 **Exit criterion:** Scalar CSR SpMV verified correct on all test matrices, checked into the repo with a test script.
 
