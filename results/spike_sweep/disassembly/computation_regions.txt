@@ -1,0 +1,1216 @@
+
+========== SCALAR S00: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	4581                	li	a1,0
+   10142:	850a                	mv	a0,sp
+   10144:	40000613          	li	a2,1024
+   10148:	40913c23          	sd	s1,1048(sp)
+   1014c:	42113423          	sd	ra,1064(sp)
+   10150:	42813023          	sd	s0,1056(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7f0000ef          	jal	1094c <memset>
+   10160:	65e9                	lui	a1,0x1a
+   10162:	94058593          	addi	a1,a1,-1728 # 19940 <row_ptr>
+   10166:	0005a8b7          	lui	a7,0x5a
+   1016a:	6e69                	lui	t3,0x1a
+   1016c:	848a                	mv	s1,sp
+   1016e:	880a                	mv	a6,sp
+   10170:	852e                	mv	a0,a1
+   10172:	40058313          	addi	t1,a1,1024
+   10176:	14888893          	addi	a7,a7,328 # 5a148 <val>
+   1017a:	148e0e13          	addi	t3,t3,328 # 1a148 <col_idx>
+   1017e:	4118                	lw	a4,0(a0)
+   10180:	415c                	lw	a5,4(a0)
+   10182:	0af75263          	bge	a4,a5,10226 <main+0xea>
+   10186:	40e7863b          	subw	a2,a5,a4
+   1018a:	1602                	slli	a2,a2,0x20
+   1018c:	9201                	srli	a2,a2,0x20
+   1018e:	963a                	add	a2,a2,a4
+   10190:	f00007d3          	fmv.w.x	fa5,zero
+   10194:	00271693          	slli	a3,a4,0x2
+   10198:	060a                	slli	a2,a2,0x2
+   1019a:	00d88733          	add	a4,a7,a3
+   1019e:	9646                	add	a2,a2,a7
+   101a0:	96f2                	add	a3,a3,t3
+   101a2:	429c                	lw	a5,0(a3)
+   101a4:	00072687          	flw	fa3,0(a4)
+   101a8:	0711                	addi	a4,a4,4
+   101aa:	078a                	slli	a5,a5,0x2
+   101ac:	97ae                	add	a5,a5,a1
+   101ae:	4087a707          	flw	fa4,1032(a5)
+   101b2:	0691                	addi	a3,a3,4
+   101b4:	78e6f7c3          	fmadd.s	fa5,fa3,fa4,fa5
+   101b8:	fee615e3          	bne	a2,a4,101a2 <main+0x66>
+   101bc:	00f82027          	fsw	fa5,0(a6)
+   101c0:	0511                	addi	a0,a0,4
+   101c2:	0811                	addi	a6,a6,4
+   101c4:	faa31de3          	bne	t1,a0,1017e <main+0x42>
+   101c8:	6565                	lui	a0,0x19
+   101ca:	10000593          	li	a1,256
+   101ce:	79050513          	addi	a0,a0,1936 # 19790 <__clzdi2+0x30>
+   101d2:	4a0000ef          	jal	10672 <printf>
+   101d6:	6565                	lui	a0,0x19
+   101d8:	79850513          	addi	a0,a0,1944 # 19798 <__clzdi2+0x38>
+   101dc:	65c1                	lui	a1,0x10
+   101de:	6965                	lui	s2,0x19
+   101e0:	492000ef          	jal	10672 <printf>
+   101e4:	7a890913          	addi	s2,s2,1960 # 197a8 <__clzdi2+0x48>
+   101e8:	4401                	li	s0,0
+   101ea:	10000993          	li	s3,256
+   101ee:	0004a787          	flw	fa5,0(s1)
+   101f2:	85a2                	mv	a1,s0
+   101f4:	854a                	mv	a0,s2
+   101f6:	420787d3          	fcvt.d.s	fa5,fa5
+   101fa:	2405                	addiw	s0,s0,1
+   101fc:	0491                	addi	s1,s1,4
+   101fe:	e2078653          	fmv.x.d	a2,fa5
+   10202:	470000ef          	jal	10672 <printf>
+   10206:	ff3414e3          	bne	s0,s3,101ee <main+0xb2>
+   1020a:	42813083          	ld	ra,1064(sp)
+   1020e:	42013403          	ld	s0,1056(sp)
+   10212:	41813483          	ld	s1,1048(sp)
+   10216:	41013903          	ld	s2,1040(sp)
+   1021a:	40813983          	ld	s3,1032(sp)
+   1021e:	4501                	li	a0,0
+   10220:	43010113          	addi	sp,sp,1072
+   10224:	8082                	ret
+   10226:	f00007d3          	fmv.w.x	fa5,zero
+   1022a:	0511                	addi	a0,a0,4
+   1022c:	0811                	addi	a6,a6,4
+   1022e:	fef82e27          	fsw	fa5,-4(a6)
+   10232:	f4a316e3          	bne	t1,a0,1017e <main+0x42>
+   10236:	bf49                	j	101c8 <main+0x8c>
+
+========== RVV S00: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	40000613          	li	a2,1024
+   10144:	4581                	li	a1,0
+   10146:	850a                	mv	a0,sp
+   10148:	42113423          	sd	ra,1064(sp)
+   1014c:	42813023          	sd	s0,1056(sp)
+   10150:	40913c23          	sd	s1,1048(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7d4000ef          	jal	10930 <memset>
+   10160:	66e9                	lui	a3,0x1a
+   10162:	93068693          	addi	a3,a3,-1744 # 19930 <x>
+   10166:	65e9                	lui	a1,0x1a
+   10168:	0005a537          	lui	a0,0x5a
+   1016c:	870a                	mv	a4,sp
+   1016e:	40068613          	addi	a2,a3,1024
+   10172:	13858593          	addi	a1,a1,312 # 1a138 <col_idx>
+   10176:	13850513          	addi	a0,a0,312 # 5a138 <val>
+   1017a:	118000ef          	jal	10292 <spmv_rvv>
+   1017e:	6565                	lui	a0,0x19
+   10180:	10000593          	li	a1,256
+   10184:	78050513          	addi	a0,a0,1920 # 19780 <__clzdi2+0x3c>
+   10188:	4d0000ef          	jal	10658 <printf>
+   1018c:	6565                	lui	a0,0x19
+   1018e:	78850513          	addi	a0,a0,1928 # 19788 <__clzdi2+0x44>
+   10192:	65c1                	lui	a1,0x10
+   10194:	6965                	lui	s2,0x19
+   10196:	4c2000ef          	jal	10658 <printf>
+   1019a:	848a                	mv	s1,sp
+   1019c:	79890913          	addi	s2,s2,1944 # 19798 <__clzdi2+0x54>
+   101a0:	4401                	li	s0,0
+   101a2:	10000993          	li	s3,256
+   101a6:	0004a787          	flw	fa5,0(s1)
+   101aa:	85a2                	mv	a1,s0
+   101ac:	854a                	mv	a0,s2
+   101ae:	420787d3          	fcvt.d.s	fa5,fa5
+   101b2:	2405                	addiw	s0,s0,1
+   101b4:	0491                	addi	s1,s1,4
+   101b6:	e2078653          	fmv.x.d	a2,fa5
+   101ba:	49e000ef          	jal	10658 <printf>
+   101be:	ff3414e3          	bne	s0,s3,101a6 <main+0x6a>
+   101c2:	42813083          	ld	ra,1064(sp)
+   101c6:	42013403          	ld	s0,1056(sp)
+   101ca:	41813483          	ld	s1,1048(sp)
+   101ce:	41013903          	ld	s2,1040(sp)
+   101d2:	40813983          	ld	s3,1032(sp)
+   101d6:	4501                	li	a0,0
+   101d8:	43010113          	addi	sp,sp,1072
+   101dc:	8082                	ret
+
+========== RVV S00: SPVM FUNCTION ==========
+0000000000010292 <spmv_rvv>:
+   10292:	7119                	addi	sp,sp,-128
+   10294:	f0ca                	sd	s2,96(sp)
+   10296:	ecce                	sd	s3,88(sp)
+   10298:	e8d2                	sd	s4,80(sp)
+   1029a:	e4d6                	sd	s5,72(sp)
+   1029c:	e0da                	sd	s6,64(sp)
+   1029e:	fc5e                	sd	s7,56(sp)
+   102a0:	8b3a                	mv	s6,a4
+   102a2:	fc86                	sd	ra,120(sp)
+   102a4:	f8a2                	sd	s0,112(sp)
+   102a6:	f4a6                	sd	s1,104(sp)
+   102a8:	b422                	fsd	fs0,40(sp)
+   102aa:	8ab2                	mv	s5,a2
+   102ac:	8a2a                	mv	s4,a0
+   102ae:	89ae                	mv	s3,a1
+   102b0:	8936                	mv	s2,a3
+   102b2:	40060b93          	addi	s7,a2,1024
+   102b6:	870a                	mv	a4,sp
+   102b8:	000aa403          	lw	s0,0(s5)
+   102bc:	004aa483          	lw	s1,4(s5)
+   102c0:	f0000453          	fmv.w.x	fs0,zero
+   102c4:	04945b63          	bge	s0,s1,1031a <spmv_rvv+0x88>
+   102c8:	02000613          	li	a2,32
+   102cc:	4581                	li	a1,0
+   102ce:	853a                	mv	a0,a4
+   102d0:	660000ef          	jal	10930 <memset>
+   102d4:	00241793          	slli	a5,s0,0x2
+   102d8:	00fa05b3          	add	a1,s4,a5
+   102dc:	872a                	mv	a4,a0
+   102de:	97ce                	add	a5,a5,s3
+   102e0:	4084863b          	subw	a2,s1,s0
+   102e4:	0d0676d7          	vsetvli	a3,a2,e32,m1,ta,ma
+   102e8:	0205e007          	vle32.v	v0,(a1)
+   102ec:	0207e087          	vle32.v	v1,(a5)
+   102f0:	961130d7          	vsll.vi	v1,v1,2
+   102f4:	06196107          	vluxei32.v	v2,(s2),v1
+   102f8:	920111d7          	vfmul.vv	v3,v0,v2
+   102fc:	f0000053          	fmv.w.x	ft0,zero
+   10300:	42005257          	vfmv.s.f	v4,ft0
+   10304:	06321257          	vfredusum.vs	v4,v3,v4
+   10308:	02056227          	vse32.v	v4,(a0)
+   1030c:	00012787          	flw	fa5,0(sp)
+   10310:	9c35                	addw	s0,s0,a3
+   10312:	00f47453          	fadd.s	fs0,fs0,fa5
+   10316:	fa9449e3          	blt	s0,s1,102c8 <spmv_rvv+0x36>
+   1031a:	008b2027          	fsw	fs0,0(s6)
+   1031e:	0a91                	addi	s5,s5,4
+   10320:	0b11                	addi	s6,s6,4
+   10322:	f95b9be3          	bne	s7,s5,102b8 <spmv_rvv+0x26>
+   10326:	70e6                	ld	ra,120(sp)
+   10328:	7446                	ld	s0,112(sp)
+   1032a:	74a6                	ld	s1,104(sp)
+   1032c:	7906                	ld	s2,96(sp)
+   1032e:	69e6                	ld	s3,88(sp)
+   10330:	6a46                	ld	s4,80(sp)
+   10332:	6aa6                	ld	s5,72(sp)
+   10334:	6b06                	ld	s6,64(sp)
+   10336:	7be2                	ld	s7,56(sp)
+   10338:	3422                	fld	fs0,40(sp)
+   1033a:	6109                	addi	sp,sp,128
+   1033c:	8082                	ret
+
+
+========== SCALAR S25: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	4581                	li	a1,0
+   10142:	850a                	mv	a0,sp
+   10144:	40000613          	li	a2,1024
+   10148:	40913c23          	sd	s1,1048(sp)
+   1014c:	42113423          	sd	ra,1064(sp)
+   10150:	42813023          	sd	s0,1056(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7f0000ef          	jal	1094c <memset>
+   10160:	65e9                	lui	a1,0x1a
+   10162:	94058593          	addi	a1,a1,-1728 # 19940 <row_ptr>
+   10166:	0004a8b7          	lui	a7,0x4a
+   1016a:	6e69                	lui	t3,0x1a
+   1016c:	848a                	mv	s1,sp
+   1016e:	880a                	mv	a6,sp
+   10170:	852e                	mv	a0,a1
+   10172:	40058313          	addi	t1,a1,1024
+   10176:	18888893          	addi	a7,a7,392 # 4a188 <val>
+   1017a:	148e0e13          	addi	t3,t3,328 # 1a148 <col_idx>
+   1017e:	4118                	lw	a4,0(a0)
+   10180:	415c                	lw	a5,4(a0)
+   10182:	0af75363          	bge	a4,a5,10228 <main+0xec>
+   10186:	40e7863b          	subw	a2,a5,a4
+   1018a:	1602                	slli	a2,a2,0x20
+   1018c:	9201                	srli	a2,a2,0x20
+   1018e:	963a                	add	a2,a2,a4
+   10190:	f00007d3          	fmv.w.x	fa5,zero
+   10194:	00271693          	slli	a3,a4,0x2
+   10198:	060a                	slli	a2,a2,0x2
+   1019a:	00d88733          	add	a4,a7,a3
+   1019e:	9646                	add	a2,a2,a7
+   101a0:	96f2                	add	a3,a3,t3
+   101a2:	429c                	lw	a5,0(a3)
+   101a4:	00072687          	flw	fa3,0(a4)
+   101a8:	0711                	addi	a4,a4,4
+   101aa:	078a                	slli	a5,a5,0x2
+   101ac:	97ae                	add	a5,a5,a1
+   101ae:	4087a707          	flw	fa4,1032(a5)
+   101b2:	0691                	addi	a3,a3,4
+   101b4:	78e6f7c3          	fmadd.s	fa5,fa3,fa4,fa5
+   101b8:	fee615e3          	bne	a2,a4,101a2 <main+0x66>
+   101bc:	00f82027          	fsw	fa5,0(a6)
+   101c0:	0511                	addi	a0,a0,4
+   101c2:	0811                	addi	a6,a6,4
+   101c4:	faa31de3          	bne	t1,a0,1017e <main+0x42>
+   101c8:	6565                	lui	a0,0x19
+   101ca:	10000593          	li	a1,256
+   101ce:	79050513          	addi	a0,a0,1936 # 19790 <__clzdi2+0x30>
+   101d2:	4a2000ef          	jal	10674 <printf>
+   101d6:	6565                	lui	a0,0x19
+   101d8:	65b1                	lui	a1,0xc
+   101da:	05bd                	addi	a1,a1,15 # c00f <exit-0x4111>
+   101dc:	79850513          	addi	a0,a0,1944 # 19798 <__clzdi2+0x38>
+   101e0:	6965                	lui	s2,0x19
+   101e2:	492000ef          	jal	10674 <printf>
+   101e6:	7a890913          	addi	s2,s2,1960 # 197a8 <__clzdi2+0x48>
+   101ea:	4401                	li	s0,0
+   101ec:	10000993          	li	s3,256
+   101f0:	0004a787          	flw	fa5,0(s1)
+   101f4:	85a2                	mv	a1,s0
+   101f6:	854a                	mv	a0,s2
+   101f8:	420787d3          	fcvt.d.s	fa5,fa5
+   101fc:	2405                	addiw	s0,s0,1
+   101fe:	0491                	addi	s1,s1,4
+   10200:	e2078653          	fmv.x.d	a2,fa5
+   10204:	470000ef          	jal	10674 <printf>
+   10208:	ff3414e3          	bne	s0,s3,101f0 <main+0xb4>
+   1020c:	42813083          	ld	ra,1064(sp)
+   10210:	42013403          	ld	s0,1056(sp)
+   10214:	41813483          	ld	s1,1048(sp)
+   10218:	41013903          	ld	s2,1040(sp)
+   1021c:	40813983          	ld	s3,1032(sp)
+   10220:	4501                	li	a0,0
+   10222:	43010113          	addi	sp,sp,1072
+   10226:	8082                	ret
+   10228:	f00007d3          	fmv.w.x	fa5,zero
+   1022c:	0511                	addi	a0,a0,4
+   1022e:	0811                	addi	a6,a6,4
+   10230:	fef82e27          	fsw	fa5,-4(a6)
+   10234:	f4a315e3          	bne	t1,a0,1017e <main+0x42>
+   10238:	bf41                	j	101c8 <main+0x8c>
+
+========== RVV S25: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	40000613          	li	a2,1024
+   10144:	4581                	li	a1,0
+   10146:	850a                	mv	a0,sp
+   10148:	42113423          	sd	ra,1064(sp)
+   1014c:	42813023          	sd	s0,1056(sp)
+   10150:	40913c23          	sd	s1,1048(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7d8000ef          	jal	10934 <memset>
+   10160:	66e9                	lui	a3,0x1a
+   10162:	93068693          	addi	a3,a3,-1744 # 19930 <x>
+   10166:	65e9                	lui	a1,0x1a
+   10168:	0004a537          	lui	a0,0x4a
+   1016c:	870a                	mv	a4,sp
+   1016e:	40068613          	addi	a2,a3,1024
+   10172:	13858593          	addi	a1,a1,312 # 1a138 <col_idx>
+   10176:	17850513          	addi	a0,a0,376 # 4a178 <val>
+   1017a:	11a000ef          	jal	10294 <spmv_rvv>
+   1017e:	6565                	lui	a0,0x19
+   10180:	10000593          	li	a1,256
+   10184:	78050513          	addi	a0,a0,1920 # 19780 <__clzdi2+0x38>
+   10188:	4d2000ef          	jal	1065a <printf>
+   1018c:	6565                	lui	a0,0x19
+   1018e:	65b1                	lui	a1,0xc
+   10190:	05bd                	addi	a1,a1,15 # c00f <exit-0x4111>
+   10192:	78850513          	addi	a0,a0,1928 # 19788 <__clzdi2+0x40>
+   10196:	6965                	lui	s2,0x19
+   10198:	4c2000ef          	jal	1065a <printf>
+   1019c:	848a                	mv	s1,sp
+   1019e:	79890913          	addi	s2,s2,1944 # 19798 <__clzdi2+0x50>
+   101a2:	4401                	li	s0,0
+   101a4:	10000993          	li	s3,256
+   101a8:	0004a787          	flw	fa5,0(s1)
+   101ac:	85a2                	mv	a1,s0
+   101ae:	854a                	mv	a0,s2
+   101b0:	420787d3          	fcvt.d.s	fa5,fa5
+   101b4:	2405                	addiw	s0,s0,1
+   101b6:	0491                	addi	s1,s1,4
+   101b8:	e2078653          	fmv.x.d	a2,fa5
+   101bc:	49e000ef          	jal	1065a <printf>
+   101c0:	ff3414e3          	bne	s0,s3,101a8 <main+0x6c>
+   101c4:	42813083          	ld	ra,1064(sp)
+   101c8:	42013403          	ld	s0,1056(sp)
+   101cc:	41813483          	ld	s1,1048(sp)
+   101d0:	41013903          	ld	s2,1040(sp)
+   101d4:	40813983          	ld	s3,1032(sp)
+   101d8:	4501                	li	a0,0
+   101da:	43010113          	addi	sp,sp,1072
+   101de:	8082                	ret
+
+========== RVV S25: SPVM FUNCTION ==========
+0000000000010294 <spmv_rvv>:
+   10294:	7119                	addi	sp,sp,-128
+   10296:	f0ca                	sd	s2,96(sp)
+   10298:	ecce                	sd	s3,88(sp)
+   1029a:	e8d2                	sd	s4,80(sp)
+   1029c:	e4d6                	sd	s5,72(sp)
+   1029e:	e0da                	sd	s6,64(sp)
+   102a0:	fc5e                	sd	s7,56(sp)
+   102a2:	8b3a                	mv	s6,a4
+   102a4:	fc86                	sd	ra,120(sp)
+   102a6:	f8a2                	sd	s0,112(sp)
+   102a8:	f4a6                	sd	s1,104(sp)
+   102aa:	b422                	fsd	fs0,40(sp)
+   102ac:	8ab2                	mv	s5,a2
+   102ae:	8a2a                	mv	s4,a0
+   102b0:	89ae                	mv	s3,a1
+   102b2:	8936                	mv	s2,a3
+   102b4:	40060b93          	addi	s7,a2,1024
+   102b8:	870a                	mv	a4,sp
+   102ba:	000aa403          	lw	s0,0(s5)
+   102be:	004aa483          	lw	s1,4(s5)
+   102c2:	f0000453          	fmv.w.x	fs0,zero
+   102c6:	04945b63          	bge	s0,s1,1031c <spmv_rvv+0x88>
+   102ca:	02000613          	li	a2,32
+   102ce:	4581                	li	a1,0
+   102d0:	853a                	mv	a0,a4
+   102d2:	662000ef          	jal	10934 <memset>
+   102d6:	00241793          	slli	a5,s0,0x2
+   102da:	00fa05b3          	add	a1,s4,a5
+   102de:	872a                	mv	a4,a0
+   102e0:	97ce                	add	a5,a5,s3
+   102e2:	4084863b          	subw	a2,s1,s0
+   102e6:	0d0676d7          	vsetvli	a3,a2,e32,m1,ta,ma
+   102ea:	0205e007          	vle32.v	v0,(a1)
+   102ee:	0207e087          	vle32.v	v1,(a5)
+   102f2:	961130d7          	vsll.vi	v1,v1,2
+   102f6:	06196107          	vluxei32.v	v2,(s2),v1
+   102fa:	920111d7          	vfmul.vv	v3,v0,v2
+   102fe:	f0000053          	fmv.w.x	ft0,zero
+   10302:	42005257          	vfmv.s.f	v4,ft0
+   10306:	06321257          	vfredusum.vs	v4,v3,v4
+   1030a:	02056227          	vse32.v	v4,(a0)
+   1030e:	00012787          	flw	fa5,0(sp)
+   10312:	9c35                	addw	s0,s0,a3
+   10314:	00f47453          	fadd.s	fs0,fs0,fa5
+   10318:	fa9449e3          	blt	s0,s1,102ca <spmv_rvv+0x36>
+   1031c:	008b2027          	fsw	fs0,0(s6)
+   10320:	0a91                	addi	s5,s5,4
+   10322:	0b11                	addi	s6,s6,4
+   10324:	f95b9be3          	bne	s7,s5,102ba <spmv_rvv+0x26>
+   10328:	70e6                	ld	ra,120(sp)
+   1032a:	7446                	ld	s0,112(sp)
+   1032c:	74a6                	ld	s1,104(sp)
+   1032e:	7906                	ld	s2,96(sp)
+   10330:	69e6                	ld	s3,88(sp)
+   10332:	6a46                	ld	s4,80(sp)
+   10334:	6aa6                	ld	s5,72(sp)
+   10336:	6b06                	ld	s6,64(sp)
+   10338:	7be2                	ld	s7,56(sp)
+   1033a:	3422                	fld	fs0,40(sp)
+   1033c:	6109                	addi	sp,sp,128
+   1033e:	8082                	ret
+
+
+========== SCALAR S50: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	4581                	li	a1,0
+   10142:	850a                	mv	a0,sp
+   10144:	40000613          	li	a2,1024
+   10148:	40913c23          	sd	s1,1048(sp)
+   1014c:	42113423          	sd	ra,1064(sp)
+   10150:	42813023          	sd	s0,1056(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7f4000ef          	jal	10950 <memset>
+   10160:	65e9                	lui	a1,0x1a
+   10162:	95058593          	addi	a1,a1,-1712 # 19950 <row_ptr>
+   10166:	0003a8b7          	lui	a7,0x3a
+   1016a:	6e69                	lui	t3,0x1a
+   1016c:	848a                	mv	s1,sp
+   1016e:	880a                	mv	a6,sp
+   10170:	852e                	mv	a0,a1
+   10172:	40058313          	addi	t1,a1,1024
+   10176:	28888893          	addi	a7,a7,648 # 3a288 <val>
+   1017a:	158e0e13          	addi	t3,t3,344 # 1a158 <col_idx>
+   1017e:	4118                	lw	a4,0(a0)
+   10180:	415c                	lw	a5,4(a0)
+   10182:	0af75463          	bge	a4,a5,1022a <main+0xee>
+   10186:	40e7863b          	subw	a2,a5,a4
+   1018a:	1602                	slli	a2,a2,0x20
+   1018c:	9201                	srli	a2,a2,0x20
+   1018e:	963a                	add	a2,a2,a4
+   10190:	f00007d3          	fmv.w.x	fa5,zero
+   10194:	00271693          	slli	a3,a4,0x2
+   10198:	060a                	slli	a2,a2,0x2
+   1019a:	00d88733          	add	a4,a7,a3
+   1019e:	9646                	add	a2,a2,a7
+   101a0:	96f2                	add	a3,a3,t3
+   101a2:	429c                	lw	a5,0(a3)
+   101a4:	00072687          	flw	fa3,0(a4)
+   101a8:	0711                	addi	a4,a4,4
+   101aa:	078a                	slli	a5,a5,0x2
+   101ac:	97ae                	add	a5,a5,a1
+   101ae:	4087a707          	flw	fa4,1032(a5)
+   101b2:	0691                	addi	a3,a3,4
+   101b4:	78e6f7c3          	fmadd.s	fa5,fa3,fa4,fa5
+   101b8:	fee615e3          	bne	a2,a4,101a2 <main+0x66>
+   101bc:	00f82027          	fsw	fa5,0(a6)
+   101c0:	0511                	addi	a0,a0,4
+   101c2:	0811                	addi	a6,a6,4
+   101c4:	faa31de3          	bne	t1,a0,1017e <main+0x42>
+   101c8:	6565                	lui	a0,0x19
+   101ca:	10000593          	li	a1,256
+   101ce:	7a050513          	addi	a0,a0,1952 # 197a0 <__clzdi2+0x3c>
+   101d2:	4a4000ef          	jal	10676 <printf>
+   101d6:	6565                	lui	a0,0x19
+   101d8:	65a1                	lui	a1,0x8
+   101da:	04b58593          	addi	a1,a1,75 # 804b <exit-0x80d5>
+   101de:	7a850513          	addi	a0,a0,1960 # 197a8 <__clzdi2+0x44>
+   101e2:	6965                	lui	s2,0x19
+   101e4:	492000ef          	jal	10676 <printf>
+   101e8:	7b890913          	addi	s2,s2,1976 # 197b8 <__clzdi2+0x54>
+   101ec:	4401                	li	s0,0
+   101ee:	10000993          	li	s3,256
+   101f2:	0004a787          	flw	fa5,0(s1)
+   101f6:	85a2                	mv	a1,s0
+   101f8:	854a                	mv	a0,s2
+   101fa:	420787d3          	fcvt.d.s	fa5,fa5
+   101fe:	2405                	addiw	s0,s0,1
+   10200:	0491                	addi	s1,s1,4
+   10202:	e2078653          	fmv.x.d	a2,fa5
+   10206:	470000ef          	jal	10676 <printf>
+   1020a:	ff3414e3          	bne	s0,s3,101f2 <main+0xb6>
+   1020e:	42813083          	ld	ra,1064(sp)
+   10212:	42013403          	ld	s0,1056(sp)
+   10216:	41813483          	ld	s1,1048(sp)
+   1021a:	41013903          	ld	s2,1040(sp)
+   1021e:	40813983          	ld	s3,1032(sp)
+   10222:	4501                	li	a0,0
+   10224:	43010113          	addi	sp,sp,1072
+   10228:	8082                	ret
+   1022a:	f00007d3          	fmv.w.x	fa5,zero
+   1022e:	0511                	addi	a0,a0,4
+   10230:	0811                	addi	a6,a6,4
+   10232:	fef82e27          	fsw	fa5,-4(a6)
+   10236:	f4a314e3          	bne	t1,a0,1017e <main+0x42>
+   1023a:	b779                	j	101c8 <main+0x8c>
+
+========== RVV S50: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	40000613          	li	a2,1024
+   10144:	4581                	li	a1,0
+   10146:	850a                	mv	a0,sp
+   10148:	42113423          	sd	ra,1064(sp)
+   1014c:	42813023          	sd	s0,1056(sp)
+   10150:	40913c23          	sd	s1,1048(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7d8000ef          	jal	10934 <memset>
+   10160:	66e9                	lui	a3,0x1a
+   10162:	93068693          	addi	a3,a3,-1744 # 19930 <x>
+   10166:	65e9                	lui	a1,0x1a
+   10168:	0003a537          	lui	a0,0x3a
+   1016c:	870a                	mv	a4,sp
+   1016e:	40068613          	addi	a2,a3,1024
+   10172:	13858593          	addi	a1,a1,312 # 1a138 <col_idx>
+   10176:	26850513          	addi	a0,a0,616 # 3a268 <val>
+   1017a:	11c000ef          	jal	10296 <spmv_rvv>
+   1017e:	6565                	lui	a0,0x19
+   10180:	10000593          	li	a1,256
+   10184:	78050513          	addi	a0,a0,1920 # 19780 <__clzdi2+0x38>
+   10188:	4d4000ef          	jal	1065c <printf>
+   1018c:	6565                	lui	a0,0x19
+   1018e:	65a1                	lui	a1,0x8
+   10190:	04b58593          	addi	a1,a1,75 # 804b <exit-0x80d5>
+   10194:	78850513          	addi	a0,a0,1928 # 19788 <__clzdi2+0x40>
+   10198:	6965                	lui	s2,0x19
+   1019a:	4c2000ef          	jal	1065c <printf>
+   1019e:	848a                	mv	s1,sp
+   101a0:	79890913          	addi	s2,s2,1944 # 19798 <__clzdi2+0x50>
+   101a4:	4401                	li	s0,0
+   101a6:	10000993          	li	s3,256
+   101aa:	0004a787          	flw	fa5,0(s1)
+   101ae:	85a2                	mv	a1,s0
+   101b0:	854a                	mv	a0,s2
+   101b2:	420787d3          	fcvt.d.s	fa5,fa5
+   101b6:	2405                	addiw	s0,s0,1
+   101b8:	0491                	addi	s1,s1,4
+   101ba:	e2078653          	fmv.x.d	a2,fa5
+   101be:	49e000ef          	jal	1065c <printf>
+   101c2:	ff3414e3          	bne	s0,s3,101aa <main+0x6e>
+   101c6:	42813083          	ld	ra,1064(sp)
+   101ca:	42013403          	ld	s0,1056(sp)
+   101ce:	41813483          	ld	s1,1048(sp)
+   101d2:	41013903          	ld	s2,1040(sp)
+   101d6:	40813983          	ld	s3,1032(sp)
+   101da:	4501                	li	a0,0
+   101dc:	43010113          	addi	sp,sp,1072
+   101e0:	8082                	ret
+
+========== RVV S50: SPVM FUNCTION ==========
+0000000000010296 <spmv_rvv>:
+   10296:	7119                	addi	sp,sp,-128
+   10298:	f0ca                	sd	s2,96(sp)
+   1029a:	ecce                	sd	s3,88(sp)
+   1029c:	e8d2                	sd	s4,80(sp)
+   1029e:	e4d6                	sd	s5,72(sp)
+   102a0:	e0da                	sd	s6,64(sp)
+   102a2:	fc5e                	sd	s7,56(sp)
+   102a4:	8b3a                	mv	s6,a4
+   102a6:	fc86                	sd	ra,120(sp)
+   102a8:	f8a2                	sd	s0,112(sp)
+   102aa:	f4a6                	sd	s1,104(sp)
+   102ac:	b422                	fsd	fs0,40(sp)
+   102ae:	8ab2                	mv	s5,a2
+   102b0:	8a2a                	mv	s4,a0
+   102b2:	89ae                	mv	s3,a1
+   102b4:	8936                	mv	s2,a3
+   102b6:	40060b93          	addi	s7,a2,1024
+   102ba:	870a                	mv	a4,sp
+   102bc:	000aa403          	lw	s0,0(s5)
+   102c0:	004aa483          	lw	s1,4(s5)
+   102c4:	f0000453          	fmv.w.x	fs0,zero
+   102c8:	04945b63          	bge	s0,s1,1031e <spmv_rvv+0x88>
+   102cc:	02000613          	li	a2,32
+   102d0:	4581                	li	a1,0
+   102d2:	853a                	mv	a0,a4
+   102d4:	660000ef          	jal	10934 <memset>
+   102d8:	00241793          	slli	a5,s0,0x2
+   102dc:	00fa05b3          	add	a1,s4,a5
+   102e0:	872a                	mv	a4,a0
+   102e2:	97ce                	add	a5,a5,s3
+   102e4:	4084863b          	subw	a2,s1,s0
+   102e8:	0d0676d7          	vsetvli	a3,a2,e32,m1,ta,ma
+   102ec:	0205e007          	vle32.v	v0,(a1)
+   102f0:	0207e087          	vle32.v	v1,(a5)
+   102f4:	961130d7          	vsll.vi	v1,v1,2
+   102f8:	06196107          	vluxei32.v	v2,(s2),v1
+   102fc:	920111d7          	vfmul.vv	v3,v0,v2
+   10300:	f0000053          	fmv.w.x	ft0,zero
+   10304:	42005257          	vfmv.s.f	v4,ft0
+   10308:	06321257          	vfredusum.vs	v4,v3,v4
+   1030c:	02056227          	vse32.v	v4,(a0)
+   10310:	00012787          	flw	fa5,0(sp)
+   10314:	9c35                	addw	s0,s0,a3
+   10316:	00f47453          	fadd.s	fs0,fs0,fa5
+   1031a:	fa9449e3          	blt	s0,s1,102cc <spmv_rvv+0x36>
+   1031e:	008b2027          	fsw	fs0,0(s6)
+   10322:	0a91                	addi	s5,s5,4
+   10324:	0b11                	addi	s6,s6,4
+   10326:	f95b9be3          	bne	s7,s5,102bc <spmv_rvv+0x26>
+   1032a:	70e6                	ld	ra,120(sp)
+   1032c:	7446                	ld	s0,112(sp)
+   1032e:	74a6                	ld	s1,104(sp)
+   10330:	7906                	ld	s2,96(sp)
+   10332:	69e6                	ld	s3,88(sp)
+   10334:	6a46                	ld	s4,80(sp)
+   10336:	6aa6                	ld	s5,72(sp)
+   10338:	6b06                	ld	s6,64(sp)
+   1033a:	7be2                	ld	s7,56(sp)
+   1033c:	3422                	fld	fs0,40(sp)
+   1033e:	6109                	addi	sp,sp,128
+   10340:	8082                	ret
+
+
+========== SCALAR S75: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	4581                	li	a1,0
+   10142:	850a                	mv	a0,sp
+   10144:	40000613          	li	a2,1024
+   10148:	40913c23          	sd	s1,1048(sp)
+   1014c:	42113423          	sd	ra,1064(sp)
+   10150:	42813023          	sd	s0,1056(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7f4000ef          	jal	10950 <memset>
+   10160:	65e9                	lui	a1,0x1a
+   10162:	95058593          	addi	a1,a1,-1712 # 19950 <row_ptr>
+   10166:	0002a8b7          	lui	a7,0x2a
+   1016a:	6e69                	lui	t3,0x1a
+   1016c:	848a                	mv	s1,sp
+   1016e:	880a                	mv	a6,sp
+   10170:	852e                	mv	a0,a1
+   10172:	40058313          	addi	t1,a1,1024
+   10176:	0d088893          	addi	a7,a7,208 # 2a0d0 <val>
+   1017a:	158e0e13          	addi	t3,t3,344 # 1a158 <col_idx>
+   1017e:	4118                	lw	a4,0(a0)
+   10180:	415c                	lw	a5,4(a0)
+   10182:	0af75463          	bge	a4,a5,1022a <main+0xee>
+   10186:	40e7863b          	subw	a2,a5,a4
+   1018a:	1602                	slli	a2,a2,0x20
+   1018c:	9201                	srli	a2,a2,0x20
+   1018e:	963a                	add	a2,a2,a4
+   10190:	f00007d3          	fmv.w.x	fa5,zero
+   10194:	00271693          	slli	a3,a4,0x2
+   10198:	060a                	slli	a2,a2,0x2
+   1019a:	00d88733          	add	a4,a7,a3
+   1019e:	9646                	add	a2,a2,a7
+   101a0:	96f2                	add	a3,a3,t3
+   101a2:	429c                	lw	a5,0(a3)
+   101a4:	00072687          	flw	fa3,0(a4)
+   101a8:	0711                	addi	a4,a4,4
+   101aa:	078a                	slli	a5,a5,0x2
+   101ac:	97ae                	add	a5,a5,a1
+   101ae:	4087a707          	flw	fa4,1032(a5)
+   101b2:	0691                	addi	a3,a3,4
+   101b4:	78e6f7c3          	fmadd.s	fa5,fa3,fa4,fa5
+   101b8:	fee615e3          	bne	a2,a4,101a2 <main+0x66>
+   101bc:	00f82027          	fsw	fa5,0(a6)
+   101c0:	0511                	addi	a0,a0,4
+   101c2:	0811                	addi	a6,a6,4
+   101c4:	faa31de3          	bne	t1,a0,1017e <main+0x42>
+   101c8:	6565                	lui	a0,0x19
+   101ca:	10000593          	li	a1,256
+   101ce:	7a050513          	addi	a0,a0,1952 # 197a0 <__clzdi2+0x3c>
+   101d2:	4a4000ef          	jal	10676 <printf>
+   101d6:	6565                	lui	a0,0x19
+   101d8:	6591                	lui	a1,0x4
+   101da:	fdd58593          	addi	a1,a1,-35 # 3fdd <exit-0xc143>
+   101de:	7a850513          	addi	a0,a0,1960 # 197a8 <__clzdi2+0x44>
+   101e2:	6965                	lui	s2,0x19
+   101e4:	492000ef          	jal	10676 <printf>
+   101e8:	7b890913          	addi	s2,s2,1976 # 197b8 <__clzdi2+0x54>
+   101ec:	4401                	li	s0,0
+   101ee:	10000993          	li	s3,256
+   101f2:	0004a787          	flw	fa5,0(s1)
+   101f6:	85a2                	mv	a1,s0
+   101f8:	854a                	mv	a0,s2
+   101fa:	420787d3          	fcvt.d.s	fa5,fa5
+   101fe:	2405                	addiw	s0,s0,1
+   10200:	0491                	addi	s1,s1,4
+   10202:	e2078653          	fmv.x.d	a2,fa5
+   10206:	470000ef          	jal	10676 <printf>
+   1020a:	ff3414e3          	bne	s0,s3,101f2 <main+0xb6>
+   1020e:	42813083          	ld	ra,1064(sp)
+   10212:	42013403          	ld	s0,1056(sp)
+   10216:	41813483          	ld	s1,1048(sp)
+   1021a:	41013903          	ld	s2,1040(sp)
+   1021e:	40813983          	ld	s3,1032(sp)
+   10222:	4501                	li	a0,0
+   10224:	43010113          	addi	sp,sp,1072
+   10228:	8082                	ret
+   1022a:	f00007d3          	fmv.w.x	fa5,zero
+   1022e:	0511                	addi	a0,a0,4
+   10230:	0811                	addi	a6,a6,4
+   10232:	fef82e27          	fsw	fa5,-4(a6)
+   10236:	f4a314e3          	bne	t1,a0,1017e <main+0x42>
+   1023a:	b779                	j	101c8 <main+0x8c>
+
+========== RVV S75: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	40000613          	li	a2,1024
+   10144:	4581                	li	a1,0
+   10146:	850a                	mv	a0,sp
+   10148:	42113423          	sd	ra,1064(sp)
+   1014c:	42813023          	sd	s0,1056(sp)
+   10150:	40913c23          	sd	s1,1048(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7d8000ef          	jal	10934 <memset>
+   10160:	66e9                	lui	a3,0x1a
+   10162:	93068693          	addi	a3,a3,-1744 # 19930 <x>
+   10166:	65e9                	lui	a1,0x1a
+   10168:	0002a537          	lui	a0,0x2a
+   1016c:	870a                	mv	a4,sp
+   1016e:	40068613          	addi	a2,a3,1024
+   10172:	13858593          	addi	a1,a1,312 # 1a138 <col_idx>
+   10176:	0b050513          	addi	a0,a0,176 # 2a0b0 <val>
+   1017a:	11c000ef          	jal	10296 <spmv_rvv>
+   1017e:	6565                	lui	a0,0x19
+   10180:	10000593          	li	a1,256
+   10184:	78050513          	addi	a0,a0,1920 # 19780 <__clzdi2+0x38>
+   10188:	4d4000ef          	jal	1065c <printf>
+   1018c:	6565                	lui	a0,0x19
+   1018e:	6591                	lui	a1,0x4
+   10190:	fdd58593          	addi	a1,a1,-35 # 3fdd <exit-0xc143>
+   10194:	78850513          	addi	a0,a0,1928 # 19788 <__clzdi2+0x40>
+   10198:	6965                	lui	s2,0x19
+   1019a:	4c2000ef          	jal	1065c <printf>
+   1019e:	848a                	mv	s1,sp
+   101a0:	79890913          	addi	s2,s2,1944 # 19798 <__clzdi2+0x50>
+   101a4:	4401                	li	s0,0
+   101a6:	10000993          	li	s3,256
+   101aa:	0004a787          	flw	fa5,0(s1)
+   101ae:	85a2                	mv	a1,s0
+   101b0:	854a                	mv	a0,s2
+   101b2:	420787d3          	fcvt.d.s	fa5,fa5
+   101b6:	2405                	addiw	s0,s0,1
+   101b8:	0491                	addi	s1,s1,4
+   101ba:	e2078653          	fmv.x.d	a2,fa5
+   101be:	49e000ef          	jal	1065c <printf>
+   101c2:	ff3414e3          	bne	s0,s3,101aa <main+0x6e>
+   101c6:	42813083          	ld	ra,1064(sp)
+   101ca:	42013403          	ld	s0,1056(sp)
+   101ce:	41813483          	ld	s1,1048(sp)
+   101d2:	41013903          	ld	s2,1040(sp)
+   101d6:	40813983          	ld	s3,1032(sp)
+   101da:	4501                	li	a0,0
+   101dc:	43010113          	addi	sp,sp,1072
+   101e0:	8082                	ret
+
+========== RVV S75: SPVM FUNCTION ==========
+0000000000010296 <spmv_rvv>:
+   10296:	7119                	addi	sp,sp,-128
+   10298:	f0ca                	sd	s2,96(sp)
+   1029a:	ecce                	sd	s3,88(sp)
+   1029c:	e8d2                	sd	s4,80(sp)
+   1029e:	e4d6                	sd	s5,72(sp)
+   102a0:	e0da                	sd	s6,64(sp)
+   102a2:	fc5e                	sd	s7,56(sp)
+   102a4:	8b3a                	mv	s6,a4
+   102a6:	fc86                	sd	ra,120(sp)
+   102a8:	f8a2                	sd	s0,112(sp)
+   102aa:	f4a6                	sd	s1,104(sp)
+   102ac:	b422                	fsd	fs0,40(sp)
+   102ae:	8ab2                	mv	s5,a2
+   102b0:	8a2a                	mv	s4,a0
+   102b2:	89ae                	mv	s3,a1
+   102b4:	8936                	mv	s2,a3
+   102b6:	40060b93          	addi	s7,a2,1024
+   102ba:	870a                	mv	a4,sp
+   102bc:	000aa403          	lw	s0,0(s5)
+   102c0:	004aa483          	lw	s1,4(s5)
+   102c4:	f0000453          	fmv.w.x	fs0,zero
+   102c8:	04945b63          	bge	s0,s1,1031e <spmv_rvv+0x88>
+   102cc:	02000613          	li	a2,32
+   102d0:	4581                	li	a1,0
+   102d2:	853a                	mv	a0,a4
+   102d4:	660000ef          	jal	10934 <memset>
+   102d8:	00241793          	slli	a5,s0,0x2
+   102dc:	00fa05b3          	add	a1,s4,a5
+   102e0:	872a                	mv	a4,a0
+   102e2:	97ce                	add	a5,a5,s3
+   102e4:	4084863b          	subw	a2,s1,s0
+   102e8:	0d0676d7          	vsetvli	a3,a2,e32,m1,ta,ma
+   102ec:	0205e007          	vle32.v	v0,(a1)
+   102f0:	0207e087          	vle32.v	v1,(a5)
+   102f4:	961130d7          	vsll.vi	v1,v1,2
+   102f8:	06196107          	vluxei32.v	v2,(s2),v1
+   102fc:	920111d7          	vfmul.vv	v3,v0,v2
+   10300:	f0000053          	fmv.w.x	ft0,zero
+   10304:	42005257          	vfmv.s.f	v4,ft0
+   10308:	06321257          	vfredusum.vs	v4,v3,v4
+   1030c:	02056227          	vse32.v	v4,(a0)
+   10310:	00012787          	flw	fa5,0(sp)
+   10314:	9c35                	addw	s0,s0,a3
+   10316:	00f47453          	fadd.s	fs0,fs0,fa5
+   1031a:	fa9449e3          	blt	s0,s1,102cc <spmv_rvv+0x36>
+   1031e:	008b2027          	fsw	fs0,0(s6)
+   10322:	0a91                	addi	s5,s5,4
+   10324:	0b11                	addi	s6,s6,4
+   10326:	f95b9be3          	bne	s7,s5,102bc <spmv_rvv+0x26>
+   1032a:	70e6                	ld	ra,120(sp)
+   1032c:	7446                	ld	s0,112(sp)
+   1032e:	74a6                	ld	s1,104(sp)
+   10330:	7906                	ld	s2,96(sp)
+   10332:	69e6                	ld	s3,88(sp)
+   10334:	6a46                	ld	s4,80(sp)
+   10336:	6aa6                	ld	s5,72(sp)
+   10338:	6b06                	ld	s6,64(sp)
+   1033a:	7be2                	ld	s7,56(sp)
+   1033c:	3422                	fld	fs0,40(sp)
+   1033e:	6109                	addi	sp,sp,128
+   10340:	8082                	ret
+
+
+========== SCALAR S90: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	4581                	li	a1,0
+   10142:	850a                	mv	a0,sp
+   10144:	40000613          	li	a2,1024
+   10148:	40913c23          	sd	s1,1048(sp)
+   1014c:	42113423          	sd	ra,1064(sp)
+   10150:	42813023          	sd	s0,1056(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7f4000ef          	jal	10950 <memset>
+   10160:	65e9                	lui	a1,0x1a
+   10162:	95058593          	addi	a1,a1,-1712 # 19950 <row_ptr>
+   10166:	000218b7          	lui	a7,0x21
+   1016a:	6e69                	lui	t3,0x1a
+   1016c:	848a                	mv	s1,sp
+   1016e:	880a                	mv	a6,sp
+   10170:	852e                	mv	a0,a1
+   10172:	40058313          	addi	t1,a1,1024
+   10176:	a9888893          	addi	a7,a7,-1384 # 20a98 <val>
+   1017a:	158e0e13          	addi	t3,t3,344 # 1a158 <col_idx>
+   1017e:	4118                	lw	a4,0(a0)
+   10180:	415c                	lw	a5,4(a0)
+   10182:	0af75463          	bge	a4,a5,1022a <main+0xee>
+   10186:	40e7863b          	subw	a2,a5,a4
+   1018a:	1602                	slli	a2,a2,0x20
+   1018c:	9201                	srli	a2,a2,0x20
+   1018e:	963a                	add	a2,a2,a4
+   10190:	f00007d3          	fmv.w.x	fa5,zero
+   10194:	00271693          	slli	a3,a4,0x2
+   10198:	060a                	slli	a2,a2,0x2
+   1019a:	00d88733          	add	a4,a7,a3
+   1019e:	9646                	add	a2,a2,a7
+   101a0:	96f2                	add	a3,a3,t3
+   101a2:	429c                	lw	a5,0(a3)
+   101a4:	00072687          	flw	fa3,0(a4)
+   101a8:	0711                	addi	a4,a4,4
+   101aa:	078a                	slli	a5,a5,0x2
+   101ac:	97ae                	add	a5,a5,a1
+   101ae:	4087a707          	flw	fa4,1032(a5)
+   101b2:	0691                	addi	a3,a3,4
+   101b4:	78e6f7c3          	fmadd.s	fa5,fa3,fa4,fa5
+   101b8:	fee615e3          	bne	a2,a4,101a2 <main+0x66>
+   101bc:	00f82027          	fsw	fa5,0(a6)
+   101c0:	0511                	addi	a0,a0,4
+   101c2:	0811                	addi	a6,a6,4
+   101c4:	faa31de3          	bne	t1,a0,1017e <main+0x42>
+   101c8:	6565                	lui	a0,0x19
+   101ca:	10000593          	li	a1,256
+   101ce:	7a050513          	addi	a0,a0,1952 # 197a0 <__clzdi2+0x3c>
+   101d2:	4a4000ef          	jal	10676 <printf>
+   101d6:	6565                	lui	a0,0x19
+   101d8:	6589                	lui	a1,0x2
+   101da:	a4f58593          	addi	a1,a1,-1457 # 1a4f <exit-0xe6d1>
+   101de:	7a850513          	addi	a0,a0,1960 # 197a8 <__clzdi2+0x44>
+   101e2:	6965                	lui	s2,0x19
+   101e4:	492000ef          	jal	10676 <printf>
+   101e8:	7b890913          	addi	s2,s2,1976 # 197b8 <__clzdi2+0x54>
+   101ec:	4401                	li	s0,0
+   101ee:	10000993          	li	s3,256
+   101f2:	0004a787          	flw	fa5,0(s1)
+   101f6:	85a2                	mv	a1,s0
+   101f8:	854a                	mv	a0,s2
+   101fa:	420787d3          	fcvt.d.s	fa5,fa5
+   101fe:	2405                	addiw	s0,s0,1
+   10200:	0491                	addi	s1,s1,4
+   10202:	e2078653          	fmv.x.d	a2,fa5
+   10206:	470000ef          	jal	10676 <printf>
+   1020a:	ff3414e3          	bne	s0,s3,101f2 <main+0xb6>
+   1020e:	42813083          	ld	ra,1064(sp)
+   10212:	42013403          	ld	s0,1056(sp)
+   10216:	41813483          	ld	s1,1048(sp)
+   1021a:	41013903          	ld	s2,1040(sp)
+   1021e:	40813983          	ld	s3,1032(sp)
+   10222:	4501                	li	a0,0
+   10224:	43010113          	addi	sp,sp,1072
+   10228:	8082                	ret
+   1022a:	f00007d3          	fmv.w.x	fa5,zero
+   1022e:	0511                	addi	a0,a0,4
+   10230:	0811                	addi	a6,a6,4
+   10232:	fef82e27          	fsw	fa5,-4(a6)
+   10236:	f4a314e3          	bne	t1,a0,1017e <main+0x42>
+   1023a:	b779                	j	101c8 <main+0x8c>
+
+========== RVV S90: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	40000613          	li	a2,1024
+   10144:	4581                	li	a1,0
+   10146:	850a                	mv	a0,sp
+   10148:	42113423          	sd	ra,1064(sp)
+   1014c:	42813023          	sd	s0,1056(sp)
+   10150:	40913c23          	sd	s1,1048(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7d8000ef          	jal	10934 <memset>
+   10160:	66e9                	lui	a3,0x1a
+   10162:	93068693          	addi	a3,a3,-1744 # 19930 <x>
+   10166:	65e9                	lui	a1,0x1a
+   10168:	00021537          	lui	a0,0x21
+   1016c:	870a                	mv	a4,sp
+   1016e:	40068613          	addi	a2,a3,1024
+   10172:	13858593          	addi	a1,a1,312 # 1a138 <col_idx>
+   10176:	a7850513          	addi	a0,a0,-1416 # 20a78 <val>
+   1017a:	11c000ef          	jal	10296 <spmv_rvv>
+   1017e:	6565                	lui	a0,0x19
+   10180:	10000593          	li	a1,256
+   10184:	78050513          	addi	a0,a0,1920 # 19780 <__clzdi2+0x38>
+   10188:	4d4000ef          	jal	1065c <printf>
+   1018c:	6565                	lui	a0,0x19
+   1018e:	6589                	lui	a1,0x2
+   10190:	a4f58593          	addi	a1,a1,-1457 # 1a4f <exit-0xe6d1>
+   10194:	78850513          	addi	a0,a0,1928 # 19788 <__clzdi2+0x40>
+   10198:	6965                	lui	s2,0x19
+   1019a:	4c2000ef          	jal	1065c <printf>
+   1019e:	848a                	mv	s1,sp
+   101a0:	79890913          	addi	s2,s2,1944 # 19798 <__clzdi2+0x50>
+   101a4:	4401                	li	s0,0
+   101a6:	10000993          	li	s3,256
+   101aa:	0004a787          	flw	fa5,0(s1)
+   101ae:	85a2                	mv	a1,s0
+   101b0:	854a                	mv	a0,s2
+   101b2:	420787d3          	fcvt.d.s	fa5,fa5
+   101b6:	2405                	addiw	s0,s0,1
+   101b8:	0491                	addi	s1,s1,4
+   101ba:	e2078653          	fmv.x.d	a2,fa5
+   101be:	49e000ef          	jal	1065c <printf>
+   101c2:	ff3414e3          	bne	s0,s3,101aa <main+0x6e>
+   101c6:	42813083          	ld	ra,1064(sp)
+   101ca:	42013403          	ld	s0,1056(sp)
+   101ce:	41813483          	ld	s1,1048(sp)
+   101d2:	41013903          	ld	s2,1040(sp)
+   101d6:	40813983          	ld	s3,1032(sp)
+   101da:	4501                	li	a0,0
+   101dc:	43010113          	addi	sp,sp,1072
+   101e0:	8082                	ret
+
+========== RVV S90: SPVM FUNCTION ==========
+0000000000010296 <spmv_rvv>:
+   10296:	7119                	addi	sp,sp,-128
+   10298:	f0ca                	sd	s2,96(sp)
+   1029a:	ecce                	sd	s3,88(sp)
+   1029c:	e8d2                	sd	s4,80(sp)
+   1029e:	e4d6                	sd	s5,72(sp)
+   102a0:	e0da                	sd	s6,64(sp)
+   102a2:	fc5e                	sd	s7,56(sp)
+   102a4:	8b3a                	mv	s6,a4
+   102a6:	fc86                	sd	ra,120(sp)
+   102a8:	f8a2                	sd	s0,112(sp)
+   102aa:	f4a6                	sd	s1,104(sp)
+   102ac:	b422                	fsd	fs0,40(sp)
+   102ae:	8ab2                	mv	s5,a2
+   102b0:	8a2a                	mv	s4,a0
+   102b2:	89ae                	mv	s3,a1
+   102b4:	8936                	mv	s2,a3
+   102b6:	40060b93          	addi	s7,a2,1024
+   102ba:	870a                	mv	a4,sp
+   102bc:	000aa403          	lw	s0,0(s5)
+   102c0:	004aa483          	lw	s1,4(s5)
+   102c4:	f0000453          	fmv.w.x	fs0,zero
+   102c8:	04945b63          	bge	s0,s1,1031e <spmv_rvv+0x88>
+   102cc:	02000613          	li	a2,32
+   102d0:	4581                	li	a1,0
+   102d2:	853a                	mv	a0,a4
+   102d4:	660000ef          	jal	10934 <memset>
+   102d8:	00241793          	slli	a5,s0,0x2
+   102dc:	00fa05b3          	add	a1,s4,a5
+   102e0:	872a                	mv	a4,a0
+   102e2:	97ce                	add	a5,a5,s3
+   102e4:	4084863b          	subw	a2,s1,s0
+   102e8:	0d0676d7          	vsetvli	a3,a2,e32,m1,ta,ma
+   102ec:	0205e007          	vle32.v	v0,(a1)
+   102f0:	0207e087          	vle32.v	v1,(a5)
+   102f4:	961130d7          	vsll.vi	v1,v1,2
+   102f8:	06196107          	vluxei32.v	v2,(s2),v1
+   102fc:	920111d7          	vfmul.vv	v3,v0,v2
+   10300:	f0000053          	fmv.w.x	ft0,zero
+   10304:	42005257          	vfmv.s.f	v4,ft0
+   10308:	06321257          	vfredusum.vs	v4,v3,v4
+   1030c:	02056227          	vse32.v	v4,(a0)
+   10310:	00012787          	flw	fa5,0(sp)
+   10314:	9c35                	addw	s0,s0,a3
+   10316:	00f47453          	fadd.s	fs0,fs0,fa5
+   1031a:	fa9449e3          	blt	s0,s1,102cc <spmv_rvv+0x36>
+   1031e:	008b2027          	fsw	fs0,0(s6)
+   10322:	0a91                	addi	s5,s5,4
+   10324:	0b11                	addi	s6,s6,4
+   10326:	f95b9be3          	bne	s7,s5,102bc <spmv_rvv+0x26>
+   1032a:	70e6                	ld	ra,120(sp)
+   1032c:	7446                	ld	s0,112(sp)
+   1032e:	74a6                	ld	s1,104(sp)
+   10330:	7906                	ld	s2,96(sp)
+   10332:	69e6                	ld	s3,88(sp)
+   10334:	6a46                	ld	s4,80(sp)
+   10336:	6aa6                	ld	s5,72(sp)
+   10338:	6b06                	ld	s6,64(sp)
+   1033a:	7be2                	ld	s7,56(sp)
+   1033c:	3422                	fld	fs0,40(sp)
+   1033e:	6109                	addi	sp,sp,128
+   10340:	8082                	ret
+
+
+========== SCALAR S95: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	4581                	li	a1,0
+   10142:	850a                	mv	a0,sp
+   10144:	40000613          	li	a2,1024
+   10148:	40913c23          	sd	s1,1048(sp)
+   1014c:	42113423          	sd	ra,1064(sp)
+   10150:	42813023          	sd	s0,1056(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7f0000ef          	jal	1094c <memset>
+   10160:	65e9                	lui	a1,0x1a
+   10162:	94058593          	addi	a1,a1,-1728 # 19940 <row_ptr>
+   10166:	68f5                	lui	a7,0x1d
+   10168:	6e69                	lui	t3,0x1a
+   1016a:	848a                	mv	s1,sp
+   1016c:	880a                	mv	a6,sp
+   1016e:	852e                	mv	a0,a1
+   10170:	40058313          	addi	t1,a1,1024
+   10174:	39088893          	addi	a7,a7,912 # 1d390 <val>
+   10178:	148e0e13          	addi	t3,t3,328 # 1a148 <col_idx>
+   1017c:	4118                	lw	a4,0(a0)
+   1017e:	415c                	lw	a5,4(a0)
+   10180:	0af75463          	bge	a4,a5,10228 <main+0xec>
+   10184:	40e7863b          	subw	a2,a5,a4
+   10188:	1602                	slli	a2,a2,0x20
+   1018a:	9201                	srli	a2,a2,0x20
+   1018c:	963a                	add	a2,a2,a4
+   1018e:	f00007d3          	fmv.w.x	fa5,zero
+   10192:	00271693          	slli	a3,a4,0x2
+   10196:	060a                	slli	a2,a2,0x2
+   10198:	00d88733          	add	a4,a7,a3
+   1019c:	9646                	add	a2,a2,a7
+   1019e:	96f2                	add	a3,a3,t3
+   101a0:	429c                	lw	a5,0(a3)
+   101a2:	00072687          	flw	fa3,0(a4)
+   101a6:	0711                	addi	a4,a4,4
+   101a8:	078a                	slli	a5,a5,0x2
+   101aa:	97ae                	add	a5,a5,a1
+   101ac:	4087a707          	flw	fa4,1032(a5)
+   101b0:	0691                	addi	a3,a3,4
+   101b2:	78e6f7c3          	fmadd.s	fa5,fa3,fa4,fa5
+   101b6:	fee615e3          	bne	a2,a4,101a0 <main+0x64>
+   101ba:	00f82027          	fsw	fa5,0(a6)
+   101be:	0511                	addi	a0,a0,4
+   101c0:	0811                	addi	a6,a6,4
+   101c2:	faa31de3          	bne	t1,a0,1017c <main+0x40>
+   101c6:	6565                	lui	a0,0x19
+   101c8:	10000593          	li	a1,256
+   101cc:	79050513          	addi	a0,a0,1936 # 19790 <__clzdi2+0x30>
+   101d0:	4a4000ef          	jal	10674 <printf>
+   101d4:	6565                	lui	a0,0x19
+   101d6:	6585                	lui	a1,0x1
+   101d8:	c9258593          	addi	a1,a1,-878 # c92 <exit-0xf48e>
+   101dc:	79850513          	addi	a0,a0,1944 # 19798 <__clzdi2+0x38>
+   101e0:	6965                	lui	s2,0x19
+   101e2:	492000ef          	jal	10674 <printf>
+   101e6:	7a890913          	addi	s2,s2,1960 # 197a8 <__clzdi2+0x48>
+   101ea:	4401                	li	s0,0
+   101ec:	10000993          	li	s3,256
+   101f0:	0004a787          	flw	fa5,0(s1)
+   101f4:	85a2                	mv	a1,s0
+   101f6:	854a                	mv	a0,s2
+   101f8:	420787d3          	fcvt.d.s	fa5,fa5
+   101fc:	2405                	addiw	s0,s0,1
+   101fe:	0491                	addi	s1,s1,4
+   10200:	e2078653          	fmv.x.d	a2,fa5
+   10204:	470000ef          	jal	10674 <printf>
+   10208:	ff3414e3          	bne	s0,s3,101f0 <main+0xb4>
+   1020c:	42813083          	ld	ra,1064(sp)
+   10210:	42013403          	ld	s0,1056(sp)
+   10214:	41813483          	ld	s1,1048(sp)
+   10218:	41013903          	ld	s2,1040(sp)
+   1021c:	40813983          	ld	s3,1032(sp)
+   10220:	4501                	li	a0,0
+   10222:	43010113          	addi	sp,sp,1072
+   10226:	8082                	ret
+   10228:	f00007d3          	fmv.w.x	fa5,zero
+   1022c:	0511                	addi	a0,a0,4
+   1022e:	0811                	addi	a6,a6,4
+   10230:	fef82e27          	fsw	fa5,-4(a6)
+   10234:	f4a314e3          	bne	t1,a0,1017c <main+0x40>
+   10238:	b779                	j	101c6 <main+0x8a>
+
+========== RVV S95: MAIN ==========
+000000000001013c <main>:
+   1013c:	bd010113          	addi	sp,sp,-1072
+   10140:	40000613          	li	a2,1024
+   10144:	4581                	li	a1,0
+   10146:	850a                	mv	a0,sp
+   10148:	42113423          	sd	ra,1064(sp)
+   1014c:	42813023          	sd	s0,1056(sp)
+   10150:	40913c23          	sd	s1,1048(sp)
+   10154:	41213823          	sd	s2,1040(sp)
+   10158:	41313423          	sd	s3,1032(sp)
+   1015c:	7d8000ef          	jal	10934 <memset>
+   10160:	66e9                	lui	a3,0x1a
+   10162:	93068693          	addi	a3,a3,-1744 # 19930 <x>
+   10166:	65e9                	lui	a1,0x1a
+   10168:	6575                	lui	a0,0x1d
+   1016a:	870a                	mv	a4,sp
+   1016c:	40068613          	addi	a2,a3,1024
+   10170:	13858593          	addi	a1,a1,312 # 1a138 <col_idx>
+   10174:	38050513          	addi	a0,a0,896 # 1d380 <val>
+   10178:	11c000ef          	jal	10294 <spmv_rvv>
+   1017c:	6565                	lui	a0,0x19
+   1017e:	10000593          	li	a1,256
+   10182:	78050513          	addi	a0,a0,1920 # 19780 <__clzdi2+0x38>
+   10186:	4d4000ef          	jal	1065a <printf>
+   1018a:	6565                	lui	a0,0x19
+   1018c:	6585                	lui	a1,0x1
+   1018e:	c9258593          	addi	a1,a1,-878 # c92 <exit-0xf48e>
+   10192:	78850513          	addi	a0,a0,1928 # 19788 <__clzdi2+0x40>
+   10196:	6965                	lui	s2,0x19
+   10198:	4c2000ef          	jal	1065a <printf>
+   1019c:	848a                	mv	s1,sp
+   1019e:	79890913          	addi	s2,s2,1944 # 19798 <__clzdi2+0x50>
+   101a2:	4401                	li	s0,0
+   101a4:	10000993          	li	s3,256
+   101a8:	0004a787          	flw	fa5,0(s1)
+   101ac:	85a2                	mv	a1,s0
+   101ae:	854a                	mv	a0,s2
+   101b0:	420787d3          	fcvt.d.s	fa5,fa5
+   101b4:	2405                	addiw	s0,s0,1
+   101b6:	0491                	addi	s1,s1,4
+   101b8:	e2078653          	fmv.x.d	a2,fa5
+   101bc:	49e000ef          	jal	1065a <printf>
+   101c0:	ff3414e3          	bne	s0,s3,101a8 <main+0x6c>
+   101c4:	42813083          	ld	ra,1064(sp)
+   101c8:	42013403          	ld	s0,1056(sp)
+   101cc:	41813483          	ld	s1,1048(sp)
+   101d0:	41013903          	ld	s2,1040(sp)
+   101d4:	40813983          	ld	s3,1032(sp)
+   101d8:	4501                	li	a0,0
+   101da:	43010113          	addi	sp,sp,1072
+   101de:	8082                	ret
+
+========== RVV S95: SPVM FUNCTION ==========
+0000000000010294 <spmv_rvv>:
+   10294:	7119                	addi	sp,sp,-128
+   10296:	f0ca                	sd	s2,96(sp)
+   10298:	ecce                	sd	s3,88(sp)
+   1029a:	e8d2                	sd	s4,80(sp)
+   1029c:	e4d6                	sd	s5,72(sp)
+   1029e:	e0da                	sd	s6,64(sp)
+   102a0:	fc5e                	sd	s7,56(sp)
+   102a2:	8b3a                	mv	s6,a4
+   102a4:	fc86                	sd	ra,120(sp)
+   102a6:	f8a2                	sd	s0,112(sp)
+   102a8:	f4a6                	sd	s1,104(sp)
+   102aa:	b422                	fsd	fs0,40(sp)
+   102ac:	8ab2                	mv	s5,a2
+   102ae:	8a2a                	mv	s4,a0
+   102b0:	89ae                	mv	s3,a1
+   102b2:	8936                	mv	s2,a3
+   102b4:	40060b93          	addi	s7,a2,1024
+   102b8:	870a                	mv	a4,sp
+   102ba:	000aa403          	lw	s0,0(s5)
+   102be:	004aa483          	lw	s1,4(s5)
+   102c2:	f0000453          	fmv.w.x	fs0,zero
+   102c6:	04945b63          	bge	s0,s1,1031c <spmv_rvv+0x88>
+   102ca:	02000613          	li	a2,32
+   102ce:	4581                	li	a1,0
+   102d0:	853a                	mv	a0,a4
+   102d2:	662000ef          	jal	10934 <memset>
+   102d6:	00241793          	slli	a5,s0,0x2
+   102da:	00fa05b3          	add	a1,s4,a5
+   102de:	872a                	mv	a4,a0
+   102e0:	97ce                	add	a5,a5,s3
+   102e2:	4084863b          	subw	a2,s1,s0
+   102e6:	0d0676d7          	vsetvli	a3,a2,e32,m1,ta,ma
+   102ea:	0205e007          	vle32.v	v0,(a1)
+   102ee:	0207e087          	vle32.v	v1,(a5)
+   102f2:	961130d7          	vsll.vi	v1,v1,2
+   102f6:	06196107          	vluxei32.v	v2,(s2),v1
+   102fa:	920111d7          	vfmul.vv	v3,v0,v2
+   102fe:	f0000053          	fmv.w.x	ft0,zero
+   10302:	42005257          	vfmv.s.f	v4,ft0
+   10306:	06321257          	vfredusum.vs	v4,v3,v4
+   1030a:	02056227          	vse32.v	v4,(a0)
+   1030e:	00012787          	flw	fa5,0(sp)
+   10312:	9c35                	addw	s0,s0,a3
+   10314:	00f47453          	fadd.s	fs0,fs0,fa5
+   10318:	fa9449e3          	blt	s0,s1,102ca <spmv_rvv+0x36>
+   1031c:	008b2027          	fsw	fs0,0(s6)
+   10320:	0a91                	addi	s5,s5,4
+   10322:	0b11                	addi	s6,s6,4
+   10324:	f95b9be3          	bne	s7,s5,102ba <spmv_rvv+0x26>
+   10328:	70e6                	ld	ra,120(sp)
+   1032a:	7446                	ld	s0,112(sp)
+   1032c:	74a6                	ld	s1,104(sp)
+   1032e:	7906                	ld	s2,96(sp)
+   10330:	69e6                	ld	s3,88(sp)
+   10332:	6a46                	ld	s4,80(sp)
+   10334:	6aa6                	ld	s5,72(sp)
+   10336:	6b06                	ld	s6,64(sp)
+   10338:	7be2                	ld	s7,56(sp)
+   1033a:	3422                	fld	fs0,40(sp)
+   1033c:	6109                	addi	sp,sp,128
+   1033e:	8082                	ret
+

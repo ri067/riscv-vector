@@ -1,0 +1,13 @@
+sparsity_percent,type,kernel_dynamic_instructions
+0,scalar,594306
+0,rvv,379040
+25,scalar,446953
+25,rvv,287077
+50,scalar,300005
+50,rvv,193343
+75,scalar,151527
+75,rvv,98390
+90,scalar,64982
+90,rvv,42918
+95,scalar,33322
+95,rvv,22924

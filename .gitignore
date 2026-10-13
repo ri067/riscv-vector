@@ -1,6 +1,10 @@
-spmv
-hello
-vtest
-*.binbuild/
-results/
-matrices/*.tar.gz
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local editor settings
+.vscode/
+.idea/
+.DS_Store

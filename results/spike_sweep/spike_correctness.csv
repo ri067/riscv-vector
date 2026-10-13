@@ -1,0 +1,7 @@
+target_sparsity_percent,NNZ,scalar_correct,rvv_correct
+0,65536,True,True
+25,49167,True,True
+50,32843,True,True
+75,16349,True,True
+90,6735,True,True
+95,3218,True,True
