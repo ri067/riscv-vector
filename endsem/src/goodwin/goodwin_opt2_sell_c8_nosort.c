@@ -1,5 +1,19 @@
 #include <stdio.h>
 #include <stdint.h>
+
+#ifdef USE_GEM5
+static inline void m5_reset_stats(uint64_t delay, uint64_t period) {
+    register uint64_t a0 asm("a0") = delay;
+    register uint64_t a1 asm("a1") = period;
+    asm volatile(".long 0x8000007b" : : "r"(a0), "r"(a1) : "memory");
+}
+static inline void m5_dump_stats(uint64_t delay, uint64_t period) {
+    register uint64_t a0 asm("a0") = delay;
+    register uint64_t a1 asm("a1") = period;
+    asm volatile(".long 0x8200007b" : : "r"(a0), "r"(a1) : "memory");
+}
+#endif
+
 #include <riscv_vector.h>
 #include "../../matrices/goodwin_headers/goodwin_sell_c8_nosort.h"
 static inline uint64_t read_instret(void) { uint64_t v; asm volatile("rdinstret %0" : "=r"(v) :: "memory"); return v; }
@@ -34,9 +48,16 @@ void spmv_kernel(const float * restrict s_val, const int * restrict s_col, const
 int main() {
     static float y[N + 64];
     spmv_kernel(sell_val, sell_col, slice_ptr, slice_len, row_perm, x, y);
+    #ifdef USE_GEM5
+    m5_reset_stats(0, 0);
+    spmv_kernel(sell_val, sell_col, slice_ptr, slice_len, row_perm, x, y);
+    m5_dump_stats(0, 0);
+    uint64_t s = 0, e = 0;
+#else
     uint64_t s = read_instret();
     spmv_kernel(sell_val, sell_col, slice_ptr, slice_len, row_perm, x, y);
     uint64_t e = read_instret();
+#endif
     printf("KERNEL_INSTRET = %lu\n", (unsigned long)(e - s));
     for (int i = 0; i < N; i += 64) printf("RESULT %d %.8e\n", i, y[i]);
     return 0;

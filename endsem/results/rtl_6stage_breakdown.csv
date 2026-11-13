@@ -1,0 +1,10 @@
+file,module,role,yosys_cells,wire_bits
+01_vrf_256b_block1.sv,vrf_256b_block1,Baseline_RVV,58748,59112
+02_bitmap_decoder_block2.sv,bitmap_decoder_block2,Sparse_Addition,2730,4427
+03_zero_skip_compressor_block3.sv,zero_skip_compressor_block3,Sparse_Addition,4096,37960
+04_gather_coalescer_block4.sv,gather_coalescer_block4,Sparse_Addition,849,1188
+05_vector_fma_alu_block5.sv,vector_fma_alu_block5,Baseline_RVV,31067,55635
+06_reduction_tree_block6.sv,reduction_tree_block6,Baseline_RVV,2016,2344
+07_sparse_rvv_top.sv,sparse_rvv_top,Top_Wrapper,101103,164840
+08_ara_sparse_subsystem_wrapper.sv,ara_sparse_subsystem,Top_Wrapper,101103,166201
+SUMMARY,sparse_additions_vs_baseline,+8.36%,7675,91831

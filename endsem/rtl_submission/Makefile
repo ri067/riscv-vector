@@ -3,7 +3,7 @@ VERILATOR = verilator
 YOSYS     = yosys
 SV_SRCS   = 01_vrf_256b_block1.sv 02_bitmap_decoder_block2.sv 03_zero_skip_compressor_block3.sv \
             04_gather_coalescer_block4.sv 05_vector_fma_alu_block5.sv 06_reduction_tree_block6.sv \
-            07_sparse_rvv_top.sv
+            07_sparse_rvv_top.sv 08_ara_sparse_subsystem_wrapper.sv
 
 all: sim synth
 

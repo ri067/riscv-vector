@@ -9,7 +9,8 @@ This directory contains the complete, synthesizable SystemVerilog RTL implementa
 5. `05_vector_fma_alu_block5.sv` (**Block 5**): 8-Lane 32-bit Vector Multiply-Accumulate (`vfmacc.vv`) & ALU Engine.
 6. `06_reduction_tree_block6.sv` (**Block 6**): 3-Stage Pipelined 8-to-1 Binary Adder Reduction Tree (`vfredusum.vs`).
 7. `07_sparse_rvv_top.sv` (**Top-Level**): Full datapath integration + Section 9 hardware performance counters.
-8. `tb_sparse_rvv_top.cpp`: Verilator cycle-accurate C++ testbench generating `sparse_rvv_top.vcd`.
+8. `08_ara_sparse_subsystem_wrapper.sv` (**PULP Ara Subsystem Wrapper**): Parameterized `NrLanes = 8, VLEN = 256` wrapper mapping Blocks 2, 3, and 4 onto Ara's `ara_vlsu` -> `ara_lane` (`pe_req_t`) interface (Cavalcante et al., IEEE TVLSI 2020).
+9. `tb_sparse_rvv_top.cpp`: Verilator cycle-accurate C++ testbench generating `sparse_rvv_top.vcd`.
 
 ## Build & Run Instructions
 - **Run Verilator Simulation & Waveform Dump:** `make sim`

@@ -2569,7 +2569,7 @@
                                 "cmd": [
                                     "/home/kudo/riscv-vector/endsem/build/gem5_fast/Goodwin_017_opt2_sell_c32_s256_s99.1"
                                 ],
-                                "cwd": "/home/kudo/riscv-vector",
+                                "cwd": "/home/kudo/riscv-vector/endsem",
                                 "drivers": [],
                                 "egid": 100,
                                 "env": [],

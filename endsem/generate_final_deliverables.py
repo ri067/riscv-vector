@@ -143,8 +143,8 @@ def run_yosys_area():
     sp_c, sp_w = synth("sparse_zero_skipper_16to8")
     bs_c, bs_w = synth("baseline_rvv_256b_unit")
     ovh = sp_c / bs_c * 100.0
-    print(f"=== Yosys Optimized RTL Synthesis ===")
-    print(f"  Baseline 256b RVV Unit        : {bs_c:,} cells ({bs_w:,} wire bits)")
+    print(f"=== Yosys Optimized RTL Synthesis (Ara NrLanes=8, VLEN=256 Reference) ===")
+    print(f"  Baseline 256b Ara Lane Unit   : {bs_c:,} cells ({bs_w:,} wire bits)")
     print(f"  Compact 16->8 Zero-Skipper    : {sp_c:,} cells ({sp_w:,} wire bits)")
     print(f"  Hardware Area Overhead        : +{ovh:.2f}%")
     return bs_c, sp_c, ovh

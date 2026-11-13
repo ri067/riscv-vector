@@ -2569,7 +2569,7 @@
                                 "cmd": [
                                     "/home/kudo/riscv-vector/endsem/build/spmm_workload2/spmm_proposed_rvv_s25_g5"
                                 ],
-                                "cwd": "/home/kudo/riscv-vector",
+                                "cwd": "/home/kudo/riscv-vector/endsem",
                                 "drivers": [],
                                 "egid": 100,
                                 "env": [],
