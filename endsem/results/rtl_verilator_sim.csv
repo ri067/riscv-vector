@@ -1,0 +1,25 @@
+log_line
+[Test A] Bitmap mode: row of 5 steps (incl. all-zero skip and a 16-nnz two-pass strip)
+  [PASS] step 0 mask=0x0015 pass=0 row_sum  got=    2.750000 ref=    2.750000
+  [PASS] step 1 mask=0x0000 pass=0 row_sum  got=    2.750000 ref=    2.750000
+  [PASS] all_zero_skipped on empty strip    got=           1 ref=           1
+  [PASS] step 2 mask=0x0303 pass=0 row_sum  got=   14.375000 ref=   14.375000
+  [PASS] step 3 mask=0xffff pass=0 row_sum  got=   59.000000 ref=   59.000000
+  [PASS] second_pass_needed on 16-nnz strip got=           1 ref=           1
+  [PASS] step 4 mask=0xffff pass=1 row_sum  got=  300.000000 ref=  300.000000
+  [PASS] perf_useful_ops                    got=          23 ref=          23
+  [PASS] perf_skipped_zeros                 got=          41 ref=          41
+  [PASS] perf_issued_steps                  got=           4 ref=           4
+  [PASS] perf_skipped_steps                 got=           1 ref=           1
+  [PASS] perf_coalesced_reqs (no gather in bitmap) got=           0 ref=           0
+  vector utilisation = 71.9% (23 useful / (8 x 4 issued steps))
+"[Test B] Explicit gather mode: 2 accumulating steps, coalescer counts"
+  [PASS] explicit row_sum (2 steps)         got=   49.500000 ref=   49.500000
+  [PASS] explicit useful ops                got=          16 ref=          16
+  [PASS] perf_coalesced_reqs                got=           9 ref=           9
+  [PASS] perf_saved_l1d_reqs                got=           7 ref=           7
+[Test C] acc_clear: previous row's lanes must not leak into a new narrow row
+  [PASS] new narrow row sum (expect 4.0)    got=    4.000000 ref=    4.000000
+"[Test D] VRF operand path (vs1 from VRF, vs2 untouched = 0)"
+  [PASS] v3 == v1 + v2 for all 8 lanes
+RTL SELF-CHECK: PASS (18/18 checks passed)

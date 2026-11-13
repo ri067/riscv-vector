@@ -12,7 +12,7 @@ VM_TIMING = 0
 # Coverage output mode?  0/1 (from --coverage)
 VM_COVERAGE = 0
 # Parallel builds?  0/1 (from --output-split)
-VM_PARALLEL_BUILDS = 0
+VM_PARALLEL_BUILDS = 1
 # Tracing output mode?  0/1 (from --trace/--trace-fst)
 VM_TRACE = 1
 # Tracing output mode in VCD format?  0/1 (from --trace)
@@ -26,6 +26,7 @@ VM_CLASSES_FAST += \
 	Vsparse_rvv_top \
 	Vsparse_rvv_top___024root__DepSet_h344ac93a__0 \
 	Vsparse_rvv_top___024root__DepSet_h3082b0ac__0 \
+	Vsparse_rvv_top___024root__DepSet_h3082b0ac__1 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \

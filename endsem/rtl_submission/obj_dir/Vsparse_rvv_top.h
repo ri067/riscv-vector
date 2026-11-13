@@ -33,6 +33,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vsparse_rvv_top VL_NOT_FINAL : public Verilat
     VL_IN8(&rst_n,0,0);
     VL_IN8(&step_valid,0,0);
     VL_IN8(&use_bitmap_mode,0,0);
+    VL_IN8(&bitmap_pass,0,0);
+    VL_IN8(&acc_clear,0,0);
+    VL_IN8(&operand_from_vrf,0,0);
     VL_IN8(&alu_op_sel,2,0);
     VL_IN8(&vrf_we,0,0);
     VL_IN8(&vs1_addr,4,0);
@@ -40,8 +43,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vsparse_rvv_top VL_NOT_FINAL : public Verilat
     VL_IN8(&vd_addr,4,0);
     VL_IN8(&explicit_lane_mask,7,0);
     VL_OUT8(&all_zero_skipped,0,0);
+    VL_OUT8(&second_pass_needed,0,0);
     VL_IN16(&bitmap_mask_in,15,0);
     VL_INW(&dense_cacheline_x,511,0,16);
+    VL_INW(&gathered_x_vec_in,255,0,8);
     VL_INW(&bidx16_vec_in,127,0,4);
     VL_INW(&mat_val_vec_in,255,0,8);
     VL_OUTW(&vec_wb_out,255,0,8);
@@ -50,6 +55,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vsparse_rvv_top VL_NOT_FINAL : public Verilat
     VL_OUT(&perf_skipped_zeros,31,0);
     VL_OUT(&perf_coalesced_reqs,31,0);
     VL_OUT(&perf_saved_l1d_reqs,31,0);
+    VL_OUT(&perf_issued_steps,31,0);
+    VL_OUT(&perf_skipped_steps,31,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.

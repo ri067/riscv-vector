@@ -2569,7 +2569,7 @@
                                 "cmd": [
                                     "/home/kudo/riscv-vector/endsem/build/gem5_fast/synth256_opt1_csr_m4_s00"
                                 ],
-                                "cwd": "/home/kudo/riscv-vector/endsem",
+                                "cwd": "/home/kudo/riscv-vector",
                                 "drivers": [],
                                 "egid": 100,
                                 "env": [],

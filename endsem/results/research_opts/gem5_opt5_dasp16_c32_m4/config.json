@@ -2569,7 +2569,7 @@
                                 "cmd": [
                                     "/home/kudo/riscv-vector/endsem/build/research_opts/opt5_dasp16_c32_m4_gem5"
                                 ],
-                                "cwd": "/home/kudo/riscv-vector/endsem",
+                                "cwd": "/home/kudo/riscv-vector",
                                 "drivers": [],
                                 "egid": 100,
                                 "env": [],

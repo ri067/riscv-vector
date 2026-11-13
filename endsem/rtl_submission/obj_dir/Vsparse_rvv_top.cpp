@@ -14,6 +14,9 @@ Vsparse_rvv_top::Vsparse_rvv_top(VerilatedContext* _vcontextp__, const char* _vc
     , rst_n{vlSymsp->TOP.rst_n}
     , step_valid{vlSymsp->TOP.step_valid}
     , use_bitmap_mode{vlSymsp->TOP.use_bitmap_mode}
+    , bitmap_pass{vlSymsp->TOP.bitmap_pass}
+    , acc_clear{vlSymsp->TOP.acc_clear}
+    , operand_from_vrf{vlSymsp->TOP.operand_from_vrf}
     , alu_op_sel{vlSymsp->TOP.alu_op_sel}
     , vrf_we{vlSymsp->TOP.vrf_we}
     , vs1_addr{vlSymsp->TOP.vs1_addr}
@@ -21,8 +24,10 @@ Vsparse_rvv_top::Vsparse_rvv_top(VerilatedContext* _vcontextp__, const char* _vc
     , vd_addr{vlSymsp->TOP.vd_addr}
     , explicit_lane_mask{vlSymsp->TOP.explicit_lane_mask}
     , all_zero_skipped{vlSymsp->TOP.all_zero_skipped}
+    , second_pass_needed{vlSymsp->TOP.second_pass_needed}
     , bitmap_mask_in{vlSymsp->TOP.bitmap_mask_in}
     , dense_cacheline_x{vlSymsp->TOP.dense_cacheline_x}
+    , gathered_x_vec_in{vlSymsp->TOP.gathered_x_vec_in}
     , bidx16_vec_in{vlSymsp->TOP.bidx16_vec_in}
     , mat_val_vec_in{vlSymsp->TOP.mat_val_vec_in}
     , vec_wb_out{vlSymsp->TOP.vec_wb_out}
@@ -31,6 +36,8 @@ Vsparse_rvv_top::Vsparse_rvv_top(VerilatedContext* _vcontextp__, const char* _vc
     , perf_skipped_zeros{vlSymsp->TOP.perf_skipped_zeros}
     , perf_coalesced_reqs{vlSymsp->TOP.perf_coalesced_reqs}
     , perf_saved_l1d_reqs{vlSymsp->TOP.perf_saved_l1d_reqs}
+    , perf_issued_steps{vlSymsp->TOP.perf_issued_steps}
+    , perf_skipped_steps{vlSymsp->TOP.perf_skipped_steps}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context
