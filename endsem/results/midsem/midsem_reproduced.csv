@@ -1,0 +1,7 @@
+sparsity,sc_spike_insts,rvv_spike_insts,sc_gem5_cycles,rvv_gem5_cycles,sc_gem5_insts,rvv_gem5_insts,sc_l1d_misses,rvv_l1d_misses,speedup,report_speedup
+s00,594187,411685,,,,,,,,2.831
+s25,446866,315135,,,,,,,,2.758
+s50,299950,213285,,,,,,,,2.453
+s75,151504,109735,,,,,,,,2.152
+s90,64978,49685,,,,,,,,1.471
+s95,33325,28185,,,,,,,,1.135

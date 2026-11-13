@@ -1,0 +1,7 @@
+variant,C,lmul,idx_bits,spike_insts,gem5_cycles,cpi,l1d_misses,l1d_miss_rate_pct,speedup_vs_scalar,speedup_vs_midsem_rvv
+opt7_symperm_c8_m1,8,m1,16,95311,94275,0.989,5715,4.36,4.555,2.995
+opt7_symperm_c16_m2,16,m2,16,49092,93320,1.901,5516,4.0,4.601,3.026
+opt7_symperm_c32_m4,32,m4,16,26387,101007,3.827,8559,5.77,4.251,2.796
+opt7_symperm_scatterfree_c8,8,m1,16,94894,93309,0.983,5452,4.26,4.602,3.026
+opt7_symperm_scatterfree_c16,16,m2,16,48882,91431,1.87,5323,3.95,4.696,3.089
+opt7_symperm_scatterfree_c32,32,m4,16,26281,99531,3.786,8451,5.81,4.314,2.837

@@ -1,0 +1,7 @@
+variant,C,lmul,idx_bits,spike_insts,gem5_cycles,cpi,l1d_misses,l1d_miss_rate_pct,speedup_vs_scalar,speedup_vs_midsem_rvv
+opt5_dasp16_c8_m1,8,m1,16,93388,86897,0.93,5098,3.7,4.941,3.25
+opt5_dasp16_c16_m2,16,m2,16,48080,87155,1.812,2200,1.59,4.927,3.24
+opt5_dasp16_c32_m4,32,m4,16,25631,212513,8.289,18354,12.38,2.02,1.329
+opt6_dasp16_scatterfree_c8,8,m1,16,92971,85262,0.917,4106,3.2,5.036,3.312
+opt6_dasp16_scatterfree_c16,16,m2,16,47870,85763,1.791,1929,1.43,5.007,3.293
+opt6_dasp16_scatterfree_c32,32,m4,16,25525,211356,8.278,19937,13.7,2.032,1.336

@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdint.h>
+#include <riscv_vector.h>
+#include "../../matrices/goodwin_headers/goodwin_csr.h"
+static inline uint64_t read_instret(void) { uint64_t v; asm volatile("rdinstret %0" : "=r"(v) :: "memory"); return v; }
+static float prod_buf[NNZ];
+__attribute__((noinline))
+void spmv_kernel(const float * restrict val_arr, const int * restrict col_arr, const int * restrict r_ptr,
+                 const float * restrict x_vec, float * restrict y_vec) {
+    int rem = NNZ;
+    const float *vp = val_arr;
+    const int *cp = col_arr;
+    float *pp = prod_buf;
+    for (size_t vl; rem > 0; rem -= vl, vp += vl, cp += vl, pp += vl) {
+        vl = __riscv_vsetvl_e32m4(rem);
+        vfloat32m4_t v_val = __riscv_vle32_v_f32m4(vp, vl);
+        vint32m4_t v_col = __riscv_vle32_v_i32m4(cp, vl);
+        vuint32m4_t v_bidx = __riscv_vsll_vx_u32m4(__riscv_vreinterpret_v_i32m4_u32m4(v_col), 2, vl);
+        vfloat32m4_t v_x = __riscv_vluxei32_v_f32m4(x_vec, v_bidx, vl);
+        vfloat32m4_t v_prd = __riscv_vfmul_vv_f32m4(v_val, v_x, vl);
+        __riscv_vse32_v_f32m4(pp, v_prd, vl);
+    }
+    vfloat32m1_t v_zero_m1 = __riscv_vfmv_v_f_f32m1(0.0f, __riscv_vsetvlmax_e32m1());
+    for (int i = 0; i < N; i++) {
+        int start = r_ptr[i], nnz_row = r_ptr[i + 1] - start;
+        if (nnz_row <= 0) { y_vec[i] = 0.0f; continue; }
+        const float *rp = &prod_buf[start];
+        size_t vl = __riscv_vsetvl_e32m4(nnz_row);
+        vfloat32m4_t v_acc = __riscv_vle32_v_f32m4(rp, vl);
+        if (nnz_row > (int)vl) {
+            size_t active_lanes = vl;
+            nnz_row -= vl; rp += vl;
+            while (nnz_row > 0) {
+                vl = __riscv_vsetvl_e32m4(nnz_row);
+                vfloat32m4_t v_chunk = __riscv_vle32_v_f32m4(rp, vl);
+                v_acc = __riscv_vfadd_vv_f32m4_tu(v_acc, v_acc, v_chunk, vl);
+                nnz_row -= vl; rp += vl;
+            }
+            vl = active_lanes;
+        }
+        vfloat32m1_t v_sum = __riscv_vfredusum_vs_f32m4_f32m1(v_acc, v_zero_m1, vl);
+        y_vec[i] = __riscv_vfmv_f_s_f32m1_f32(v_sum);
+    }
+}
+int main() {
+    static float y[N];
+    spmv_kernel(val, col_idx, row_ptr, x, y);
+    uint64_t s = read_instret();
+    spmv_kernel(val, col_idx, row_ptr, x, y);
+    uint64_t e = read_instret();
+    printf("KERNEL_INSTRET = %lu\n", (unsigned long)(e - s));
+    for (int i = 0; i < N; i += 64) printf("RESULT %d %.8e\n", i, y[i]);
+    return 0;
+}

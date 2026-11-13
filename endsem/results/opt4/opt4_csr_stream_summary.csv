@@ -1,0 +1,13 @@
+variant,sparsity,pass,max_err,spike_kernel_insts,gem5_cycles,gem5_insts,l1d_misses
+csr_stream_m2,s00,True,0.000000,86033,,,
+csr_stream_m2,s25,True,0.000000,66442,,,
+csr_stream_m2,s50,True,0.000000,46077,,,
+csr_stream_m2,s75,True,0.000000,25366,,,
+csr_stream_m2,s90,True,0.000000,13274,,,
+csr_stream_m2,s95,True,0.000000,7503,,,
+csr_stream_m4,s00,True,0.000000,45073,,,
+csr_stream_m4,s25,True,0.000000,35736,,,
+csr_stream_m4,s50,True,0.000000,25620,,,
+csr_stream_m4,s75,True,0.000000,15139,,,
+csr_stream_m4,s90,True,0.000000,7425,,,
+csr_stream_m4,s95,True,0.000000,5683,,,

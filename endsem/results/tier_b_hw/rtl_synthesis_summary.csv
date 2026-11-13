@@ -1,0 +1,3 @@
+module,yosys_cells,wire_bits,area_overhead_pct
+baseline_rvv_256b_unit,32639,57082,100.00%
+sparse_zero_skipper_16to8,18916,24117,+57.96%
